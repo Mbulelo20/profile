@@ -3,6 +3,7 @@ import React from "react";
 import Film from "../Files/film.png";
 import Gallery from "../Files/gallery.jpg";
 import Weather from "../Files/instareact.png";
+import Church from "../Files/zukolwakhe-church.png";
 import "../Styles/MyWork.css";
 
 const projects = [
@@ -32,6 +33,14 @@ const projects = [
         gitLink: "https://github.com/Mbulelo20/react-weather.git",
         link: "https://instareactweather.netlify.app",
         image: Weather
+    },
+    {
+        name: "Zukolwakhe Church",
+        description:
+            "A church website highlighting Zukolwakhe Church's mission, ministries, events and contact information.",
+        technologies: ["React", "JavaScript", "Bootstrap"],
+        link: "https://silver-cobbler-6f7f2d.netlify.app/",
+        image: Church
     }
 ];
 
@@ -77,13 +86,15 @@ function MyWork() {
                                 </div>
 
                                 <div className="project-links">
-                                    <a
-                                        href={project.gitLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        GitHub ↗
-                                    </a>
+                                    {project.gitLink && (
+                                        <a
+                                            href={project.gitLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            GitHub ↗
+                                        </a>
+                                    )}
 
                                     <a
                                         href={project.link}
