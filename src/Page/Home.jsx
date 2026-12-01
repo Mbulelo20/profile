@@ -1,29 +1,55 @@
-import React, { Component } from 'react';
-import {Button} from 'react-bootstrap';
-import MyCV from '../Files/mbulelo_pani_cv.pdf';
 
-export class home extends Component {
+import React from "react";
+import MyCV from "../Files/mbulelo_pani_cv.pdf";
+import "../Styles/Home.css";
 
-    render() {
-        return (
-            <header className="masthead">
-                <div className="container" style={{paddingLeft: '0.75rem', paddingRight: '0.75rem', marginRight: 'auto', marginLeft: 'auto'}}>
-                    <div className="masthead-heading " style={{fontSize: '38px', marginBottom: '1rem'}}>
-                        Hello, I'm Mbulelo Pani
-                    </div>
-                    <div className="masthead-heading" style={{ fontSize: '58px' }}>
-                        I'm A Junior Web Developer
-                    </div>
-                    <Button className="btn btn-primary" href="#aboutme" style={{borderRadius: '0rem', backgroundColor: '#4FBFA8', margin:'1em', borderColor: '#4FBFA8', fontWeight: 'bold'}} >
-                        View profile
-                    </Button>
-                    <Button className="btn btn-primary" href={MyCV} target='_blank 'style={{borderRadius: '0rem', backgroundColor: '#4FBFA8', margin:'1em', borderColor: '#4FBFA8', fontWeight: 'bold'}} >
-                        View my CV
-                    </Button>
+function Home() {
+    return (
+        <header className="home" id="home">
+            <div className="home-content">
+                <p className="home-intro">
+                    SOFTWARE DEVELOPER <span>·</span> CAPE TOWN, SOUTH AFRICA
+                </p>
+
+                <h1>
+                    Hello, I'm <span>Mbulelo Pani.</span>
+                </h1>
+
+                <h2>
+                    I build practical software
+                    <br />
+                    to solve real problems.
+                </h2>
+
+                <p className="home-description">
+                    A software developer with experience in web, mobile
+                    and backend development. I enjoy solving problems,
+                    learning new technologies and building applications
+                    that are useful and reliable.
+                </p>
+
+                <div className="home-actions">
+                    <a href="#aboutme" className="home-button primary">
+                        View my profile
+                    </a>
+
+                    <a
+                        href={MyCV}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="home-button secondary"
+                    >
+                        View my CV ↗
+                    </a>
                 </div>
-            </header>
-        )
-    }
+
+                <div className="home-technologies">
+                    C# <span>·</span> ASP.NET <span>·</span> React
+                    <span>·</span> Flutter <span>·</span> SQL Server
+                </div>
+            </div>
+        </header>
+    );
 }
 
-export default home;
+export default Home;

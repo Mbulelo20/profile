@@ -1,0 +1,198 @@
+
+.work-section {
+    padding: 100px 10%;
+    background:
+        radial-gradient(ellipse at 92% 82%, rgba(79, 143, 101, 0.16), transparent 34%),
+        radial-gradient(ellipse at 10% 8%, rgba(190, 155, 108, 0.19), transparent 32%),
+        linear-gradient(135deg, #ece9dd 0%, #f6f3e9 100%);
+    color: #202a26;
+    scroll-margin-top: 75px;
+}
+
+.work-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.work-heading {
+    max-width: 650px;
+    margin-bottom: 55px;
+}
+
+.work-eyebrow {
+    color: #43835f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.work-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 46px;
+    font-weight: 400;
+    letter-spacing: -1.4px;
+    margin-bottom: 18px;
+}
+
+.work-heading > p:last-child {
+    color: #5e6b62;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(57, 78, 60, 0.12);
+    border-radius: 10px;
+    background: linear-gradient(155deg, #fffefa 0%, #f6f5ee 100%);
+    box-shadow: 0 12px 30px rgba(37, 49, 37, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(67, 131, 95, 0.34);
+    box-shadow: 0 20px 42px rgba(37, 49, 37, 0.14);
+}
+
+.project-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background-color: #e6e9e2;
+}
+
+.project-image::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(20, 38, 29, 0.2));
+    pointer-events: none;
+}
+
+.project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.04);
+}
+
+.project-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 25px;
+}
+
+.project-content h3 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #26382e;
+    margin-bottom: 11px;
+}
+
+.project-description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #627067;
+    min-height: 95px;
+    margin-bottom: 20px;
+}
+
+.project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.project-technologies span {
+    padding: 6px 10px;
+    border: 1px solid #dfe7dd;
+    border-radius: 999px;
+    background-color: #edf2eb;
+    color: #4a6050;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.project-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #e3e7df;
+}
+
+.project-links a {
+    color: #4b5c51;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-links a:hover {
+    color: #347b57;
+}
+
+.project-links a:last-child {
+    margin-left: auto;
+    padding: 9px 13px;
+    border: 1px solid #244b3b;
+    border-radius: 999px;
+    background-color: #244b3b;
+    color: #f5f4ed;
+}
+
+.project-links a:last-child:hover {
+    border-color: #356a50;
+    background-color: #356a50;
+    color: #ffffff;
+}
+
+.project-links a:focus-visible {
+    outline: 2px solid #43835f;
+    outline-offset: 3px;
+}
+
+@media screen and (max-width: 1000px) {
+    .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .work-section {
+        padding: 75px 7%;
+    }
+
+    .work-heading h2 {
+        font-size: 39px;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-description {
+        min-height: auto;
+    }
+}

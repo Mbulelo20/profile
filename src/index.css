@@ -5,6 +5,12 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #f2f1e9;
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(89, 128, 101, 0.08), transparent 30%),
+    radial-gradient(ellipse at 92% 78%, rgba(183, 149, 101, 0.08), transparent 34%),
+    linear-gradient(145deg, #f5f4ed 0%, #eeeee6 100%);
+  background-attachment: fixed;
 }
 
 code {

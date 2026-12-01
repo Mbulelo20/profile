@@ -1,28 +1,46 @@
-import React from 'react';
-import 'bootstrap/dist/css/bootstrap.min.css';
+
+import React, { useState } from "react";
+import "./Styles/NavBar.css";
 
 const Navbar = () => {
-        return (
-            <nav className="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav" style={{opacity:'.7'}}>
-                <div className="container">
-                <div className="navbar-brand js-scroll-trigger" style={{color:'#4FBFA8', fontWeight:'bold'}}>Mbulelo Pani .</div>
-                    
-                    <button className="navbar-toggler navbar-toggler-right collapsed" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    const closeMenu = () => setMenuOpen(false);
+
+    return (
+        <nav className="main-navbar" id="mainNav">
+            <div className="navbar-container">
+
+                <a href="#home" className="navbar-brand">
+                    Mbulelo Pani<span>.</span>
+                </a>
+
+                <button
+                    className="navbar-toggle"
+                    onClick={() => setMenuOpen(prev => !prev)}
+                    aria-label="Toggle navigation"
+                    aria-expanded={menuOpen}
+                    aria-controls="navbar-links"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </button>
-                    <div className="collapse navbar-collapse" id="navbarResponsive">
-                        <ul className="navbar-nav text-uppercase ml-auto">
-                            <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#home">Home</a></li>
-                            <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#aboutme">About me</a></li>
-                            <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#stack">Stack</a></li>
-                            <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#mywork">My Work</a></li>
-                            <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#testimonials">Testimonials</a></li>
-                            <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#contact">Get in touch</a></li>
-                        </ul>
-                    </div>
+
+                <div
+                    id="navbar-links"
+                    className={`navbar-links ${menuOpen ? "open" : ""}`}
+                >                    
+                    <a href="#home" onClick={closeMenu}>Home</a>
+                    <a href="#aboutme" onClick={closeMenu}>About</a>
+                    <a href="#stack" onClick={closeMenu}>Skills</a>
+                    <a href="#mywork" onClick={closeMenu}>Projects</a>
+                    <a href="#contact" onClick={closeMenu}>Contact</a>
                 </div>
-            </nav>
-        )
-}
+
+            </div>
+        </nav>
+    );
+};
 
 export default Navbar;

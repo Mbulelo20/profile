@@ -1,0 +1,188 @@
+.testimonials-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 92px 10%;
+    background:
+        radial-gradient(ellipse at 86% 12%, rgba(93, 150, 115, 0.3), transparent 34%),
+        radial-gradient(ellipse at 8% 94%, rgba(178, 139, 91, 0.16), transparent 34%),
+        linear-gradient(128deg, #183d33 0%, #102b24 100%);
+    color: #f4f3ec;
+    scroll-margin-top: 75px;
+}
+
+.testimonials-section::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: -310px;
+    width: clamp(420px, 52vw, 700px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(226, 242, 229, 0.14);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 48px rgba(226, 242, 229, 0.025),
+        0 0 0 96px rgba(226, 242, 229, 0.025),
+        0 0 0 144px rgba(226, 242, 229, 0.025);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.testimonials-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.testimonials-heading {
+    margin-bottom: 38px;
+}
+
+.testimonials-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    color: #a9d5b9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+}
+
+.testimonials-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background-color: #a9d5b9;
+}
+
+.testimonials-heading h2 {
+    margin: 0;
+    color: #f4f3ec;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 4.2vw, 52px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.testimonial-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 255px;
+    padding: 28px 30px 24px;
+    border: 1px solid rgba(233, 241, 230, 0.58);
+    border-radius: 9px;
+    background: linear-gradient(145deg, #fcfbf6 0%, #eef2e9 100%);
+    box-shadow: 0 14px 34px rgba(4, 22, 16, 0.16);
+    color: #26382e;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(157, 201, 170, 0.9);
+    box-shadow: 0 18px 38px rgba(4, 22, 16, 0.22);
+}
+
+.testimonial-quote-mark {
+    position: absolute;
+    z-index: -1;
+    top: 4px;
+    right: 22px;
+    color: rgba(67, 131, 95, 0.16);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 90px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.testimonial-quote {
+    position: relative;
+    flex: 1;
+    margin: 0;
+    padding-right: 28px;
+}
+
+.testimonial-quote p {
+    margin: 0;
+    color: #536258;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.testimonial-author {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #dfe6dc;
+}
+
+.testimonial-initials {
+    display: inline-flex;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #244b3b;
+    color: #f5f4ed;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.testimonial-author h3 {
+    margin: 0 0 4px;
+    color: #26382e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.testimonial-author p {
+    margin: 0;
+    color: #6a776d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media screen and (max-width: 768px) {
+    .testimonials-section {
+        padding: 76px 7%;
+    }
+
+    .testimonials-grid {
+        gap: 16px;
+    }
+
+    .testimonial-card {
+        min-height: 0;
+        padding: 24px 23px 20px;
+    }
+
+    .testimonials-section::before {
+        right: -355px;
+        top: 18%;
+        width: 420px;
+    }
+}
+
+@media screen and (max-width: 620px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}

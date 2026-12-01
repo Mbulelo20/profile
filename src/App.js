@@ -1,4 +1,3 @@
-import './App.css';
 import {BrowserRouter as Router} from "react-router-dom";
 import {useEffect, useState} from "react"
 import Navbar from './Navbar'
@@ -19,23 +18,22 @@ function App() {
     <Router>
       <div className="App">
         <Navbar />
-        <br/>
-        <div id="home" className="body" style={{paddingTop:'70px',paddingBottom:'70px'}}>
+        <div id="home" className="body">
           <Home />
         </div>
-        <div id="aboutme" className="body" style={{paddingTop:'70px',paddingBottom:'70px'}}>
+        <div id="aboutme" className="body">
           <About />
         </div>
-        <div id="stack" className="body" style={{paddingTop:'70px',paddingBottom:'70px'}}>
+        <div id="stack" className="body">
           <MyStack/>
         </div>
-        <div id="mywork" className="body" style={{paddingTop:'70px',paddingBottom:'70px'}}>
+        <div id="mywork" className="body">
           <MyWork/>
         </div>
-        <div id="testimonials" className="body" style={{paddingTop:'70px',paddingBottom:'70px'}}>
+        <div id="testimonials" className="body">
           <Testimonials/>
         </div>
-        <div id="contact" className="body" style={{paddingTop:'70px',paddingBottom:'70px'}}>
+        <div className="body">
           <ContactPage msg={msg}/>
         </div>
       </div>

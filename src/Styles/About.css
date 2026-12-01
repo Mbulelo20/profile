@@ -1,0 +1,204 @@
+.about-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 104px 10%;
+    background:
+        radial-gradient(ellipse at 84% 16%, rgba(190, 145, 94, 0.24), transparent 31%),
+        radial-gradient(ellipse at 8% 86%, rgba(62, 126, 91, 0.2), transparent 38%),
+        linear-gradient(128deg, #dce9df 0%, #e8ecdf 54%, #d0e1d5 100%);
+    color: #202a26;
+    scroll-margin-top: 75px;
+}
+
+.about-section::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: -310px;
+    width: clamp(420px, 52vw, 700px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(47, 93, 66, 0.16);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 48px rgba(47, 93, 66, 0.035),
+        0 0 0 96px rgba(47, 93, 66, 0.035),
+        0 0 0 144px rgba(47, 93, 66, 0.035);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.about-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(40px, 6vw, 72px);
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+}
+
+.about-image::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 8%;
+    left: 50%;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(62, 126, 91, 0.2), rgba(62, 126, 91, 0) 70%);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.about-image img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 590px;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 15px 12px rgba(32, 56, 39, 0.14));
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.28) 18%, #000 46%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.28) 18%, #000 46%);
+}
+
+.about-content {
+    max-width: 650px;
+}
+
+.about-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #536e5c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    margin: 0 0 17px;
+}
+
+.about-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background-color: #3e8063;
+}
+
+.about-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 4vw, 50px);
+    font-weight: 400;
+    letter-spacing: -1.6px;
+    line-height: 1.15;
+    margin: 0 0 24px;
+    color: #202a26;
+}
+
+.about-content p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #4f6257;
+    margin: 0 0 15px;
+}
+
+.about-content .about-lead {
+    font-size: 18px;
+    font-weight: 500;
+    color: #293d32;
+    line-height: 1.65;
+    margin-bottom: 19px;
+}
+
+.about-location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid #dfe7e2;
+    color: #40594a;
+    font-size: 13px;
+}
+
+.about-location svg {
+    flex: 0 0 auto;
+    color: #3e8063;
+    font-size: 15px;
+}
+
+@media screen and (max-width: 900px) {
+    .about-container {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 40px;
+    }
+
+    .about-image img {
+        height: 500px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .about-section {
+        padding: 82px 7%;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 42px;
+    }
+
+    .about-image {
+        max-width: 350px;
+    }
+
+    .about-image img {
+        height: 460px;
+    }
+
+    .about-content {
+        max-width: 650px;
+    }
+
+    .about-content h2 {
+        font-size: 42px;
+    }
+
+    .about-section::before {
+        right: -355px;
+        top: 18%;
+        width: 420px;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .about-section {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+
+    .about-image {
+        padding: 0;
+    }
+
+    .about-image img {
+        height: 440px;
+    }
+
+    .about-content h2 {
+        font-size: 39px;
+    }
+}
