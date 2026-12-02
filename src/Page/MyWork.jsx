@@ -1,7 +1,6 @@
 
 import React from "react";
 import Film from "../Files/film.png";
-import Gallery from "../Files/gallery.jpg";
 import Weather from "../Files/instareact.png";
 import Church from "../Files/zukolwakhe-church.png";
 import "../Styles/MyWork.css";
