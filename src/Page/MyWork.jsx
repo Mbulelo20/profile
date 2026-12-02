@@ -8,23 +8,31 @@ import "../Styles/MyWork.css";
 
 const projects = [
     {
-        name: "Movies Gallery",
+        name: "TrailerPark",
         description:
             "A movie discovery application that allows users to search for movies and explore information, release dates and trending titles.",
-        technologies: ["React", "JavaScript", "API Integration"],
-        gitLink: "https://github.com/Mbulelo20/Movie-Gallery.git",
-        link: "https://moviesgalleri.netlify.app/",
+        technologies: ["Python", "Django", "API Integration"],
+        gitLink: "https://github.com/Mbulelo20/TrailerPark.git",
+        link: "https://trailerpark.pythonanywhere.com/",
         image: Film
     },
     {
-        name: "MyPhotos Gallery",
+        name: "Zukolwakhe Church",
         description:
-            "A photo gallery application where users can register, log in and save their favourite photos.",
-        technologies: ["React", "Node.js", "MongoDB"],
-        gitLink: "https://github.com/Mbulelo20/memoryskeeper.git",
-        link: "https://mbulelophotos.herokuapp.com/",
-        image: Gallery
+            "A church website highlighting Zukolwakhe Church's mission, ministries, events and contact information.",
+        technologies: ["React", "JavaScript", "Bootstrap"],
+        link: "https://silver-cobbler-6f7f2d.netlify.app/",
+        image: Church
     },
+    // {
+    //     name: "MyPhotos Gallery",
+    //     description:
+    //         "A photo gallery application where users can register, log in and save their favourite photos.",
+    //     technologies: ["React", "Node.js", "MongoDB"],
+    //     gitLink: "https://github.com/Mbulelo20/memoryskeeper.git",
+    //     link: "https://mbulelophotos.herokuapp.com/",
+    //     image: Gallery
+    // },
     {
         name: "Insta React Weather",
         description:
@@ -34,14 +42,7 @@ const projects = [
         link: "https://instareactweather.netlify.app",
         image: Weather
     },
-    {
-        name: "Zukolwakhe Church",
-        description:
-            "A church website highlighting Zukolwakhe Church's mission, ministries, events and contact information.",
-        technologies: ["React", "JavaScript", "Bootstrap"],
-        link: "https://silver-cobbler-6f7f2d.netlify.app/",
-        image: Church
-    }
+    
 ];
 
 function MyWork() {
