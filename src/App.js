@@ -11,18 +11,50 @@ import emailjs from 'emailjs-com';
 
 function App() {
 
-  const visitTime = new Date().toLocaleString('en-ZA', {
-    timeZone: 'Africa/Johannesburg',
-    dateStyle: 'full',
-    timeStyle: 'medium'
-  });
+  const getDeviceInfo = () => {
+    const ua = navigator.userAgent;
+
+    let browser = 'Unknown';
+
+    if (ua.includes('Edg/')) browser = 'Microsoft Edge';
+    else if (ua.includes('OPR/')) browser = 'Opera';
+    else if (ua.includes('Chrome/')) browser = 'Google Chrome';
+    else if (ua.includes('Firefox/')) browser = 'Firefox';
+    else if (ua.includes('Safari/')) browser = 'Safari';
+
+    let os = 'Unknown';
+
+    if (ua.includes('Windows')) os = 'Windows';
+    else if (ua.includes('Mac OS')) os = 'macOS';
+    else if (ua.includes('Android')) os = 'Android';
+    else if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS';
+    else if (ua.includes('Linux')) os = 'Linux';
+
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    return { browser, os, timezone };
+  };
+
+  const device = getDeviceInfo();
+
 
   const templateParams = {
     name: 'Mbulelo',
     email: 'visitor@email.com',
-    header: 'Portfolio Visit Notification',
-    message: `Someone just visited your portfolio!\n\nDate & Time: ${visitTime}`
-  };
+    message: `
+      Someone just visited your portfolio!
+
+      Date & Time: ${new Date().toLocaleString('en-ZA', {
+      timeZone: 'Africa/Johannesburg'
+      })}
+
+      VISITOR INFORMATION
+      -------------------
+      Browser: ${device.browser}
+      Operating System: ${device.os}
+      Timezone: ${device.timezone}
+    `
+};
   const sendEmail = () => {
 
 
